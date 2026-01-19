@@ -1,0 +1,92 @@
+/* ===== Header Styles ===== */
+.App-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--primary-color);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  max-width: 1400px;
+  margin: auto;
+  backdrop-filter: blur(10px);
+}
+
+.App-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  margin-right: auto;
+}
+
+.App-header h1:hover {
+  transform: scale(1.05);
+}
+
+.App-header h2 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.App-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.App-header h2:hover {
+  color: var(--text-primary);
+  background: var(--surface-light);
+}
+
+.App-header h2:hover::after {
+  width: 80%;
+}
+
+/* ===== Responsive Header ===== */
+@media (max-width: 768px) {
+  .App-header {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .App-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .App-header h2 {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header {
+    flex-wrap: wrap;
+  }
+
+  .App-header h1 {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}

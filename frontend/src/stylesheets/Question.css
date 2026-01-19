@@ -1,0 +1,135 @@
+/* ===== Question Card Styles ===== */
+.Question-holder {
+  background: var(--surface-light);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.Question-holder:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.Question {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* ===== Question Status Bar ===== */
+.Question-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.Question-status img.category {
+  width: 28px;
+  height: 28px;
+}
+
+.Question-status .difficulty {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.Question-status img.delete {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  margin-left: auto;
+}
+
+.Question-status img.delete:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
+}
+
+/* ===== Show/Hide Answer Button ===== */
+.show-answer {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.show-answer:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* ===== Answer Display ===== */
+.answer-holder {
+  min-height: 30px;
+}
+
+.answer-holder span {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+  border-left: 3px solid var(--primary-color);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.answer-holder span[style*="visible"] {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive Question Card ===== */
+@media (max-width: 768px) {
+  .Question-holder {
+    padding: 1rem;
+  }
+
+  .Question {
+    font-size: 1rem;
+  }
+
+  .Question-status {
+    flex-wrap: wrap;
+  }
+
+  .Question-status .difficulty {
+    font-size: 0.875rem;
+  }
+}

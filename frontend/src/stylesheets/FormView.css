@@ -1,0 +1,140 @@
+/* ===== Form View Container ===== */
+#add-form {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--surface);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+#add-form h2 {
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  text-align: center;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 1rem;
+}
+
+/* ===== Form Styles ===== */
+.form-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-view label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ===== Input Styles ===== */
+.form-view input[type="text"] {
+  padding: 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: var(--surface-light);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.form-view input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background: var(--surface);
+}
+
+.form-view input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+/* ===== Select Dropdown Styles ===== */
+.form-view select {
+  padding: 0.875rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: var(--surface-light);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-view select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background: var(--surface);
+}
+
+.form-view select option {
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 0.5rem;
+}
+
+/* ===== Submit Button ===== */
+.form-view input[type="submit"] {
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+/* ===== Hover Effects ===== */
+.form-view input[type="text"]:hover,
+.form-view select:hover {
+  border-color: var(--primary-light);
+}
+
+/* ===== Responsive Form ===== */
+@media (max-width: 768px) {
+  #add-form {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  #add-form h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-view {
+    gap: 1.25rem;
+  }
+
+  .form-view input[type="text"],
+  .form-view select {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .form-view input[type="submit"] {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* ===== Success State Animation ===== */
+@keyframes formSuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.form-view.success {
+  animation: formSuccess 0.5s ease;
+}
