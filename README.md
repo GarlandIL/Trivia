@@ -1,183 +1,192 @@
-Trivia App
-The Udacity team is invested in creating bonding experiences for its employees and students. A bunch of team members got the idea to hold trivia on a regular basis and created a webpage to manage the trivia app and play the game.
+# Folio Trivia
 
-The trivia app was built so they can start holding trivia and see who the most knowledgeable of the bunch is. The application can:
-1. Display questions - both all questions and by category. Questions should show the question, category, and difficulty rating by default and can show/hide the answer.
-2. Delete questions.
-3. Add questions and require that they include the question and answer text.
-4. Search for questions based on a text query string.
-6. Play the quiz game, randomizing either all questions or within a specific category.
+An editorial full-stack trivia archive, question authoring studio, and interactive quiz web application built with **React** and a **Flask + PostgreSQL** REST API.
 
-## Getting Started 
+---
 
-### Pre-requisite installation:
-- Python3 
-- Pip 
-- node 
-    ### optional
-    - It is recommended that you work in a virtual environment
-        - cd to the backend folder and activate the virtualenv by running:: 
-          'venv\scripts\activate'
+## Highlights & Features
 
-### Backend Dependencies
-    Once you have your virtual environment setup and running, install dependencies by navigating to the backend folder and running:
-    pip install -r requirements.txt
+- **Editorial Broadsheet Design System:** Warm `Fraunces` serif display typography paired with `Plus Jakarta Sans` UI copy and `JetBrains Mono` tabular telemetry — zero generic boilerplate gradients.
+- **Dual-Theme Color System (Dark / Light Toggle):** Defaults to **Midnight Obsidian & Warm Gold** (`#0D0F12` / `#E2B44C`) with a persistent **Porcelain & Burnished Gold** light theme toggle in the masthead and pre-paint theme hydration (no flash on reload).
+- **Question Archive (`/`):**
+  - Paginated question browsing (10 entries per page) with live per-section question counts.
+  - Section filtering via a sticky index rail, preserving active filters across pagination and deletions.
+  - Full-text keyword search (`POST /search`) with active filter banner and quick clear.
+  - Single-surface cards featuring category badges, 5-pip visual difficulty meters, collapsible answer reveals, and non-blocking inline delete confirmation.
+- **Question Studio (`/add`):**
+  - Two-column authoring workspace with a `<textarea>` prompt editor, clickable section pills, interactive 1–5 difficulty tier selector, inline validation, and a **live archive card preview**.
+- **Quiz Edition (`/play`):**
+  - Play a randomized 5-question round across **All Sections** or any single category with **zero repeated questions** per round.
+  - Live gameplay HUD (color-coded 5-segment progress rail, score, streak badge), keyboard-friendly gameplay (`Enter` to submit and advance), side-by-side answer comparison, and a full **Final Scorecard + Round Ledger** review.
+- **Modern Frontend Engineering:** Built with React functional components + Hooks, a dedicated native `fetch` API client (no jQuery), custom SVG icon set, accessible semantics (`<nav>`, `<NavLink>`, `<button>`, `aria-live` toasts, `:focus-visible` states), and responsive layouts.
 
+---
 
-## Frontend & Working in your Local Environment
-    The frontend app was built using create-react-app and uses NPM to manage software dependencies. NPM Relies on the package.json file located in the frontend directory of this repository.
+## Tech Stack
 
-    Install Node and NPM This project requires on Nodejs and Node Package Manager (NPM). If you haven't already installed Node on your local machine
-    
-    Install project dependencies After confirming you have NPM installed, navigate to the frontend directory of the project and run:
-    npm install
-    tip: npm iis shorthand for npm install
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 16.8 (Hooks), React Router 5, Native `fetch` API, CSS Custom Properties |
+| **Backend** | Python 3, Flask, Flask-SQLAlchemy, Flask-CORS |
+| **Database** | PostgreSQL |
+| **Testing** | Python `unittest` |
 
-    To start the app in development mode, run:
+---
 
-    npm start
-    Open http://localhost:3000 to view it in the browser. The page will reload if you make edits.
+## Project Structure
 
-### Error Handling
+```text
+Trivia-main/
+├── backend/
+│   ├── flaskr/
+│   │   └── __init__.py       # Flask REST API & error handlers
+│   ├── models.py             # SQLAlchemy Question & Category models
+│   ├── test_flaskr.py        # Backend unittest suite
+│   ├── trivia.psql           # PostgreSQL schema & seed data
+│   └── requirements.txt
+└── frontend/
+    ├── public/
+    │   ├── index.html        # Fonts, theme pre-paint script & favicons
+    │   ├── favicon.svg       # Custom Folio monogram SVG favicon
+    │   └── manifest.json
+    └── src/
+        ├── App.js            # SPA router & shell layout
+        ├── services/api.js   # Centralized fetch API client
+        ├── utils/categories.js
+        ├── components/       # Header, QuestionView, Question, Search, FormView, QuizView, Toast, Icons
+        └── stylesheets/      # Dual-theme design tokens & component styles
+```
 
-Errors are returned in the following json format:
+---
 
+## Local Setup
 
+### Prerequisites
+- **Python 3** & `pip`
+- **PostgreSQL** running locally
+- **Node.js & npm**
+
+### 1. Database Setup
+By default, `backend/models.py` connects to `postgresql://postgres:postgres@localhost:5432/trivia` (configurable via `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`).
+
+Create and seed the `trivia` database from the `backend/` folder:
+
+```bash
+createdb -U postgres trivia
+psql -U postgres -d trivia < trivia.psql
+```
+
+*(On Windows PowerShell: `Get-Content trivia.psql | psql -U postgres -d trivia`)*
+
+### 2. Run the Backend
+From `backend/`:
+
+```bash
+# Activate your virtual environment, then install dependencies if needed:
+pip install -r requirements.txt
+
+# Start the Flask API on http://127.0.0.1:5000
+flask --app flaskr run --reload
+```
+
+*(On Windows PowerShell with the local venv: `.\venv\Scripts\python.exe -m flask --app flaskr run --reload`)*
+
+### 3. Run the Frontend
+From `frontend/`:
+
+```bash
+npm install
+npm start
+```
+
+> **Node 17+ note:** This project uses `react-scripts@3.0.1` (webpack 4). On Node 17+, enable the legacy OpenSSL provider before running `npm start` or `npm run build`:
+> - **PowerShell:** `$env:NODE_OPTIONS="--openssl-legacy-provider"; npm start`
+> - **macOS / Linux:** `NODE_OPTIONS=--openssl-legacy-provider npm start`
+
+Open **[http://localhost:3000](http://localhost:3000)** in your browser. API requests are automatically proxied to `http://127.0.0.1:5000`.
+
+---
+
+## REST API Reference
+
+All errors return a structured JSON payload:
+
+```json
 {
-    "success": False, 
-    "error": 400,
-    "message": "bad request"
+  "success": false,
+  "error": 404,
+  "message": "Page not found"
 }
+```
 
-The error codes currently returned are:
+Supported error codes: `400` (Bad request), `404` (Page not found), `422` (Unprocessable), `500` (Internal server error).
 
-* 400 – bad request
-* 404 – resource not found
-* 422 – unprocessible
-* 500 – internal server error
+### `GET /categories`
+Returns all categories, per-category question counts, and total question count.
+
+```json
+{
+  "success": true,
+  "categories": {
+    "1": "Science",
+    "2": "Art",
+    "3": "Geography",
+    "4": "History",
+    "5": "Entertainment",
+    "6": "Sports"
+  },
+  "category_counts": { "1": 3, "2": 4, "3": 3, "4": 4, "5": 3, "6": 2 },
+  "total_questions": 19
+}
+```
+
+### `GET /questions?page=<int>`
+Returns 10 paginated questions ordered by ID, along with `total_questions`, `categories`, `category_counts`, and `current_category`.
+
+### `GET /categories/<int:id>/questions?page=<int>`
+Returns paginated questions for a specific category, `total_questions` in that category, and `current_category`.
+
+### `POST /questions`
+Creates a new question. Requires non-empty `question` and `answer`, integer `category`, and `difficulty` between `1` and `5`.
+
+```json
+{
+  "question": "Who discovered penicillin?",
+  "answer": "Alexander Fleming",
+  "difficulty": 3,
+  "category": 1
+}
+```
+
+### `DELETE /questions/<int:id>`
+Deletes a question by ID and returns `{ "success": true, "deleted": <id> }`.
+
+### `POST /search`
+Case-insensitive substring search across question prompts.
+
+```json
+{ "searchTerm": "World Cup" }
+```
+
+### `POST /quizzes`
+Returns a random unseen question from the selected category (`id: 0` for all sections), excluding IDs in `previous_questions`. Returns `"question": null` when all matching questions have been asked.
+
+```json
+{
+  "previous_questions": [5, 12],
+  "quiz_category": { "id": 4, "type": "History" }
+}
+```
+
+---
 
 ## Testing
-To run the tests, Navigate to the project folder on your terminal and run:
 
+From `backend/`:
+
+```bash
 dropdb trivia_test
-createdb trivia_test (database can also be created directly from the pgAdmin application)
+createdb trivia_test
 psql trivia_test < trivia.psql
 python test_flaskr.py
-
-
-### Expected endpoints and behaviors
-1. GET '/categories'
-
-Fetches a dictionary of categories in which the keys are the ids and the value is the corresponding string of the category
-Request Arguments: None
-Returns: An object with a single key, categories, that contains an object of id: category_string key:value pairs.
-{
-    'categories': { '1' : "Science",
-    '2' : "Art",
-    '3' : "Geography",
-    '4' : "History",
-    '5' : "Entertainment",
-    '6' : "Sports" }
-}
-2. GET '/questions?page=${integer}'
-
-Fetches a paginated set of questions, a total number of questions, all categories and current category string.
-Request Arguments: page - integer
-Returns: An object with 10 paginated questions, total questions, object including all categories, and current category string
-{
-    'questions': [
-        {
-            'id': 1,
-            'question': 'This is a question',
-            'answer': 'This is an answer',
-            'difficulty': 5,
-            'category': 2
-        },
-    ],
-    'totalQuestions': 100,
-    'categories': { '1' : "Science",
-    '2' : "Art",
-    '3' : "Geography",
-    '4' : "History",
-    '5' : "Entertainment",
-    '6' : "Sports" },
-    'currentCategory': 'History'
-}
-3. GET '/categories/${id}/questions'
-
-Fetches questions for a cateogry specified by id request argument
-Request Arguments: id - integer
-Returns: An object with questions for the specified category, total questions, and current category string
-{
-    'questions': [
-        {
-            'id': 1,
-            'question': 'This is a question',
-            'answer': 'This is an answer',
-            'difficulty': 5,
-            'category': 4
-        },
-    ],
-    'totalQuestions': 100,
-    'currentCategory': 'History'
-}
-4. DELETE '/questions/${id}'
-
-Deletes a specified question using the id of the question
-Request Arguments: id - integer
-Returns: Does not need to return anything besides the appropriate HTTP status code. Optionally can return the id of the question. If you are able to modify the frontend, you can have it remove the question using the id instead of refetching the questions.
-POST '/quizzes'
-
-Sends a post request in order to get the next question
-Request Body:
-{
-    'previous_questions': [1, 4, 20, 15]
-    quiz_category': 'current category'
- }
-Returns: a single new question object
-{
-    'question': {
-        'id': 1,
-        'question': 'This is a question',
-        'answer': 'This is an answer',
-        'difficulty': 5,
-        'category': 4
-    }
-}
-5. POST '/questions'
-
-Sends a post request in order to add a new question
-Request Body:
-{
-    'question':  'Heres a new question string',
-    'answer':  'Heres a new answer string',
-    'difficulty': 1,
-    'category': 3,
-}
-Returns: Does not return any new data
-POST '/questions'
-
-Sends a post request in order to search for a specific question by search term
-Request Body:
-{
-    'searchTerm': 'this is the term the user is looking for'
-}
-
-Returns: any array of questions, a number of totalQuestions that met the search term and the current category string
-{
-    'questions': [
-        {
-            'id': 1,
-            'question': 'This is a question',
-            'answer': 'This is an answer',
-            'difficulty': 5,
-            'category': 5
-        },
-    ],
-    'totalQuestions': 100,
-    'currentCategory': 'Entertainment'
-}
-;
-
-        `
-
+```

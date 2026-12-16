@@ -41,18 +41,23 @@ def create_app(test_config=None):
     # Create an endpoint to handle GET requests
     @app.route('/categories')
     def get_all_categories():
-        # get all categories
-        categories = Category.query.all()
-        # categories dict for holding the retrives categories
-        categoriesDict = {}
-
-        # adding all categories to the dict
-        for category in categories:
-            categoriesDict[category.id] = category.type
+        categories = Category.query.order_by(Category.id).all()
+        categories_dict = {category.id: category.type for category in categories}
+        counts_rows = (
+            Question.query.with_entities(
+                Question.category, Question.id
+            ).all()
+        )
+        category_counts = {category.id: 0 for category in categories}
+        for cat_id, _ in counts_rows:
+            if cat_id in category_counts:
+                category_counts[cat_id] += 1
 
         return jsonify({
             'success': True,
-            'categories': categoriesDict
+            'categories': categories_dict,
+            'category_counts': category_counts,
+            'total_questions': len(counts_rows),
         })
 
   
@@ -73,11 +78,15 @@ def create_app(test_config=None):
               question.format() for question in questions.items
             ]
 
-            # categories
+            # categories + counts
             categories = Category.query.order_by(Category.id).all()
             categories_formatted = {
               category.id: category.type for category in categories
             }
+            category_counts = {category.id: 0 for category in categories}
+            for (cat_id,) in Question.query.with_entities(Question.category).all():
+                if cat_id in category_counts:
+                    category_counts[cat_id] += 1
 
             if len(questions_formatted) == 0:
                 abort(404)
@@ -87,6 +96,7 @@ def create_app(test_config=None):
                   'questions': questions_formatted,
                   'total_questions': questions.total,
                   'categories': categories_formatted,
+                  'category_counts': category_counts,
                   'current_category': None,
                 })
         except Exception as e:
@@ -127,65 +137,79 @@ def create_app(test_config=None):
 #   category, and difficulty score.
     @app.route("/questions", methods=['POST'])
     def add_question():
-        body = request.get_json()
+        body = request.get_json() or {}
         try:
-            new_question = body.get('question')
-            new_answer = body.get('answer')
-            new_difficulty = body.get('difficulty')
-            new_category = body.get('category')
-            question = Question(question=new_question, 
+            new_question = (body.get('question') or '').strip()
+            new_answer = (body.get('answer') or '').strip()
+            raw_difficulty = body.get('difficulty')
+            raw_category = body.get('category')
+
+            if not new_question or not new_answer or raw_difficulty in (None, '') or raw_category in (None, ''):
+                abort(422)
+
+            new_difficulty = int(raw_difficulty)
+            new_category = int(raw_category)
+
+            if new_difficulty < 1 or new_difficulty > 5:
+                abort(422)
+
+            question = Question(question=new_question,
                                 answer=new_answer,
                                 difficulty=new_difficulty,
                                 category=new_category)
             question.insert()
             selection = Question.query.order_by(Question.id).all()
-            currentQuestions = paginate_questions(request, selection)
+            current_questions = paginate_questions(request, selection)
 
             return jsonify({
                 'success': True,
                 'created': question.id,
-                'questions': currentQuestions,
+                'question': question.format(),
+                'questions': current_questions,
                 'total_questions': len(selection)
             })
         except Exception as e:
             print(e)
             abort(422)
-    
-   
+
+
 #   Create a POST endpoint to get questions based on a search term.
 #   It should return any questions for whom the search term
-#   is a substring of the question. 
+#   is a substring of the question.
     @app.route('/search', methods=['POST'])
     def search_question():
-    
-            body = request.get_json()
-            search = body.get('searchTerm', None)
+        body = request.get_json() or {}
+        search = (body.get('searchTerm') or '').strip()
 
-            try:
-                # Search the term
-                questions = Question.query \
+        try:
+            questions = Question.query \
                 .order_by(Question.id) \
-                .filter(Question.question.ilike('%{}%'.format(search)))
+                .filter(Question.question.ilike('%{}%'.format(search))) \
+                .all()
 
-                questions_formatted = [
+            questions_formatted = [
                 question.format() for question in questions
-                ]
+            ]
 
-                return jsonify({
+            return jsonify({
                 'success': True,
                 'questions': questions_formatted,
-                'total_questions': len(questions.all()),
+                'total_questions': len(questions_formatted),
                 'current_category': None,
-                })
-            except Exception:
-                abort(422)
-        # Create a GET endpoint to get questions based on category.
+            })
+        except Exception:
+            abort(422)
+
+    # Create a GET endpoint to get questions based on category.
     @app.route("/categories/<int:id>/questions")
     def questions_by_category(id):
         category = Category.query.filter_by(id=id).one_or_none()
 
         if category:
-            questions = Question.query.filter_by(category=category.id).all()
+            questions = Question.query \
+                .filter_by(category=category.id) \
+                .order_by(Question.id) \
+                .all()
 
             paginated = paginate_questions(request, questions)
 
@@ -199,32 +223,38 @@ def create_app(test_config=None):
             abort(400)
 
 
-
 #   Create a POST endpoint to get questions to play the quiz.
 #   This endpoint should take category and previous question parameters
-#   and return a random questions within the given category,
+#   and return a random question within the given category,
 #   if provided, and that is not one of the previous questions.
     @app.route('/quizzes', methods=['POST'])
     def quiz():
-        body = request.get_json()
+        body = request.get_json() or {}
         quiz_category = body.get('quiz_category')
-        previous_question = body.get('previous_questions')
+        previous_questions = body.get('previous_questions') or []
         try:
-            if (quiz_category['id'] == 0):
-                questions_returned = Question.query.all()
-            else:
-                questions_returned = Question.query.filter_by(
-                    category=quiz_category['id']).all()
+            if quiz_category is None or 'id' not in quiz_category:
+                abort(404)
+
+            category_id = int(quiz_category['id'])
+            query = Question.query
+            if category_id != 0:
+                query = query.filter_by(category=category_id)
+
+            if previous_questions:
+                query = query.filter(Question.id.notin_(previous_questions))
+
+            questions_returned = query.all()
 
             current_question = None
-            if(len(questions_returned) > 0):
-                index = random.randrange(0, len(questions_returned))
-                current_question = questions_returned[index].format()
+            if len(questions_returned) > 0:
+                current_question = random.choice(questions_returned).format()
+
             return jsonify({
-              'success': True,
-              'question': current_question,
-              'total_questions': len(questions_returned),
-              })
+                'success': True,
+                'question': current_question,
+                'total_questions': len(questions_returned),
+            })
 
         except Exception as e:
             print(e)

@@ -1,36 +1,58 @@
-import React, { Component } from 'react';
+import React, { useEffect, useState } from 'react';
+import { CloseIcon, SearchIcon } from './Icons';
 
-class Search extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      query: '',
-    };
-  }
+function Search({ value = '', onSearch, onClear }) {
+  const [query, setQuery] = useState(value);
 
-  getInfo = (event) => {
+  useEffect(() => {
+    setQuery(value);
+  }, [value]);
+
+  const handleSubmit = (event) => {
     event.preventDefault();
-    this.props.submitSearch(this.state.query);
+    const trimmed = query.trim();
+    if (!trimmed) {
+      if (onClear) onClear();
+      return;
+    }
+    onSearch(trimmed);
   };
 
-  handleInputChange = (event) => {
-    this.setState({
-      query: event.target.value,
-    });
+  const handleClear = () => {
+    setQuery('');
+    if (onClear) onClear();
   };
 
-  render() {
-    return (
-      <form onSubmit={this.getInfo}>
+  return (
+    <form className="search-bar" onSubmit={handleSubmit} role="search">
+      <div className="search-bar__field">
+        <span className="search-bar__icon">
+          <SearchIcon size={15} />
+        </span>
         <input
-          placeholder='Search questions...'
-          value={this.state.query}
-          onChange={this.handleInputChange}
+          type="search"
+          className="search-bar__input"
+          placeholder="Search questions by keyword…"
+          aria-label="Search trivia questions"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
         />
-        <input type='submit' value='Submit' className='button' />
-      </form>
-    );
-  }
+        {query && (
+          <button
+            type="button"
+            className="search-bar__clear"
+            onClick={handleClear}
+            aria-label="Clear search"
+          >
+            <CloseIcon size={14} />
+          </button>
+        )}
+      </div>
+      <button type="submit" className="btn btn--ink">
+        Search
+      </button>
+    </form>
+  );
 }
 
 export default Search;

@@ -1,27 +1,40 @@
-import React, { Component } from 'react';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import './stylesheets/App.css';
-import FormView from './components/FormView';
-import QuestionView from './components/QuestionView';
+import { ToastProvider } from './components/Toast';
 import Header from './components/Header';
+import QuestionView from './components/QuestionView';
+import FormView from './components/FormView';
 import QuizView from './components/QuizView';
 
-class App extends Component {
-  render() {
-    return (
-      <div className='App'>
-        <Header path />
-        <Router>
-          <Switch>
-            <Route path='/' exact component={QuestionView} />
-            <Route path='/add' component={FormView} />
-            <Route path='/play' component={QuizView} />
-            <Route component={QuestionView} />
-          </Switch>
-        </Router>
-      </div>
-    );
-  }
+function App() {
+  return (
+    <ToastProvider>
+      <Router>
+        <div className="app-shell">
+          <Header />
+          <main className="app-main">
+            <Switch>
+              <Route path="/" exact component={QuestionView} />
+              <Route path="/add" component={FormView} />
+              <Route path="/play" component={QuizView} />
+              <Redirect to="/" />
+            </Switch>
+          </main>
+          <footer className="app-footer">
+            <div className="app-footer__inner">
+              <span className="font-mono app-footer__colophon">
+                FOLIO TRIVIA &middot; CURATED KNOWLEDGE EDITION
+              </span>
+              <span className="font-mono app-footer__meta">
+                FLASK REST API &times; REACT
+              </span>
+            </div>
+          </footer>
+        </div>
+      </Router>
+    </ToastProvider>
+  );
 }
 
 export default App;

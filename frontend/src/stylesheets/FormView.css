@@ -1,140 +1,310 @@
-/* ===== Form View Container ===== */
-#add-form {
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 2rem;
+.studio-header {
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.studio-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.studio-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color var(--t-fast) ease;
+}
+
+.studio-back:hover {
+  color: var(--ink);
+}
+
+.studio-header__title {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+
+.studio-header__subtitle {
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ===== Form Card ===== */
+.studio-form {
   background: var(--surface);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-color);
-}
-
-#add-form h2 {
-  font-size: 1.75rem;
-  margin-bottom: 2rem;
-  color: var(--text-primary);
-  text-align: center;
-  border-bottom: 2px solid var(--primary-color);
-  padding-bottom: 1rem;
-}
-
-/* ===== Form Styles ===== */
-.form-view {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.65rem;
 }
 
-.form-view label {
+.field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  color: var(--text-secondary);
+}
+
+.field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.field__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field__hint {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.field__control {
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  background: var(--paper-well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-size: 0.96rem;
+  color: var(--ink);
+  transition:
+    border-color var(--t-fast) ease,
+    background var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
+}
+
+.field__control::placeholder {
+  color: var(--ink-faint);
+}
+
+.field__control:hover {
+  border-color: var(--rule-hover);
+}
+
+.field__control:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.field__control--error {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+}
+
+.field__textarea {
+  resize: vertical;
+  min-height: 98px;
+  line-height: 1.5;
+}
+
+.field__error {
+  font-size: 0.82rem;
   font-weight: 500;
-  font-size: 0.95rem;
+  color: var(--wrong);
 }
 
-/* ===== Input Styles ===== */
-.form-view input[type="text"] {
-  padding: 0.875rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  background: var(--surface-light);
-  color: var(--text-primary);
-  transition: all 0.3s ease;
+/* ===== Section Picker ===== */
+.studio-pills-loading {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  padding: 0.75rem 0;
 }
 
-.form-view input[type="text"]:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+.section-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition:
+    background var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+
+.section-pill:hover {
+  border-color: var(--cat-border, var(--ink-muted));
+  color: var(--ink);
   background: var(--surface);
 }
 
-.form-view input[type="text"]::placeholder {
-  color: var(--text-muted);
+.section-pill--selected {
+  background: var(--cat-tint);
+  border-color: var(--cat-color);
+  color: var(--cat-color);
+  font-weight: 600;
 }
 
-/* ===== Select Dropdown Styles ===== */
-.form-view select {
-  padding: 0.875rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  background: var(--surface-light);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: all 0.3s ease;
+.section-pill__icon {
+  display: inline-flex;
+  color: var(--cat-color);
+  flex-shrink: 0;
 }
 
-.form-view select:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-  background: var(--surface);
+/* ===== Difficulty Picker ===== */
+.difficulty-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
 }
 
-.form-view select option {
-  background: var(--surface);
-  color: var(--text-primary);
-  padding: 0.5rem;
+.difficulty-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.65rem 0.35rem;
+  background: var(--paper-well);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  transition:
+    background var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
 }
 
-/* ===== Submit Button ===== */
-.form-view input[type="submit"] {
-  margin-top: 1rem;
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
-  letter-spacing: 1px;
+.difficulty-option:hover {
+  border-color: var(--rule-hover);
+  color: var(--ink);
+  background: var(--surface-hover);
 }
 
-/* ===== Hover Effects ===== */
-.form-view input[type="text"]:hover,
-.form-view select:hover {
-  border-color: var(--primary-light);
+.difficulty-option--selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* ===== Responsive Form ===== */
-@media (max-width: 768px) {
-  #add-form {
-    margin: 1rem;
-    padding: 1.5rem;
+.difficulty-option--selected:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.difficulty-option__num {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.difficulty-option__label {
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+/* ===== Form Actions ===== */
+.studio-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule-subtle);
+  flex-wrap: wrap;
+}
+
+.studio-session-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--correct);
+}
+
+/* ===== Live Preview Column ===== */
+.studio-preview {
+  position: sticky;
+  top: calc(var(--header-height) + 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studio-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.studio-note {
+  padding: 1.1rem 1.25rem;
+  background: var(--paper-deep);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.studio-note p {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  #add-form h2 {
-    font-size: 1.5rem;
-  }
-
-  .form-view {
-    gap: 1.25rem;
-  }
-
-  .form-view input[type="text"],
-  .form-view select {
-    padding: 0.75rem;
-    font-size: 0.95rem;
-  }
-
-  .form-view input[type="submit"] {
-    padding: 0.875rem 1.5rem;
-    font-size: 1rem;
+  .studio-preview {
+    position: static;
   }
 }
 
-/* ===== Success State Animation ===== */
-@keyframes formSuccess {
-  0% {
-    transform: scale(1);
+@media (max-width: 600px) {
+  .studio-form {
+    padding: 1.35rem 1.15rem;
   }
-  50% {
-    transform: scale(1.02);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 
-.form-view.success {
-  animation: formSuccess 0.5s ease;
+  .section-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .difficulty-picker {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .difficulty-option__label {
+    display: none;
+  }
 }
